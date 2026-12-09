@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="22%" r="95%">
+      <stop offset="0" stop-color="#4c33c9"/>
+      <stop offset="0.55" stop-color="#1a1650"/>
+      <stop offset="1" stop-color="#0a0f1e"/>
+    </radialGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe4ff"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4c9"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(1.15) translate(-256 -256)">
+  <circle cx="256" cy="262" r="170" fill="url(#glow)"/>
+  <!-- orbit ring -->
+  <circle cx="256" cy="256" r="136" fill="none" stroke="#f0f4ff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
+  <!-- spokes -->
+  <g stroke="#f0f4ff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round">
+    <line x1="256" y1="262" x2="160" y2="166"/>
+    <line x1="256" y1="262" x2="352" y2="166"/>
+    <line x1="256" y1="262" x2="160" y2="358"/>
+    <line x1="256" y1="262" x2="352" y2="358"/>
+  </g>
+  <!-- category nodes: math / science / language / tools -->
+  <circle cx="160" cy="166" r="30" fill="#60a5fa"/>
+  <circle cx="352" cy="166" r="30" fill="#34d399"/>
+  <circle cx="160" cy="358" r="30" fill="#f472b6"/>
+  <circle cx="352" cy="358" r="30" fill="#0ea5e9"/>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- plus (math) -->
+    <path d="M160 152v28M146 166h28"/>
+    <!-- leaf (science) -->
+    <path d="M338 176c0-16 12-28 30-28 0 18-12 30-30 28z"/>
+  </g>
+  <!-- A (language) -->
+  <path d="M146 372l14-30 14 30M151 361h18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- gear (tools) -->
+  <g fill="none" stroke="#fff" stroke-linecap="butt">
+    <circle cx="352" cy="358" r="9" stroke-width="6"/>
+    <circle cx="352" cy="358" r="17" stroke-width="8" stroke-dasharray="6.7 6.7" stroke-dashoffset="3.3"/>
+    <circle cx="352" cy="358" r="14" stroke-width="5"/>
+  </g>
+  <!-- open book -->
+  <g>
+    <path d="M256 238c-24-16-62-20-92-10v100c30-10 68-6 92 10z" fill="url(#pageL)"/>
+    <path d="M256 238c24-16 62-20 92-10v100c-30-10-68-6-92 10z" fill="url(#pageR)"/>
+    <path fill="none" d="M256 238v100" stroke="#1a1650" stroke-opacity=".35" stroke-width="4"/>
+    <g fill="none" stroke="#1a1650" stroke-opacity=".2" stroke-width="4" stroke-linecap="round">
+      <path d="M182 258c18-3 40-1 58 7"/><path d="M182 280c18-3 40-1 58 7"/>
+      <path d="M330 258c-18-3-40-1-58 7"/><path d="M330 280c-18-3-40-1-58 7"/>
+    </g>
+  </g>
+  <!-- spark above the book -->
+  <path d="M256 168l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#fbbf24"/>
+</g>
+</svg>
