@@ -12,7 +12,7 @@
 - `index.html` คือ production version หลักเสมอ
 - ไม่สร้าง `update.html` หรือสำเนา production เพิ่ม
 - ใช้ Git history, tags และ releases สำหรับประวัติเวอร์ชัน
-- Phase 1 เป็น metadata-only: ไม่แก้ gameplay หรือ `index.html`
+- เวอร์ชัน 1.1.0 เพิ่ม metadata สำหรับปักหน้า Home (`manifest.webmanifest`, `icons/`) โดยแก้เฉพาะ `<head>` ของ `index.html` ไม่แก้ gameplay
 - เก็บไฟล์ legacy ไว้ก่อนจนกว่าจะผ่านการ review
 
 ## Legacy HTML inventory
