@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LearningHub</title>
 <meta name="application-name" content="LearningHub">
 <meta name="apple-mobile-web-app-title" content="LearningHub">
@@ -44,7 +44,7 @@ html,body{width:100%;min-height:100%;background:var(--bg);
 .star-field{position:absolute;inset:0;}
 
 /* ── LAYOUT ── */
-.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 16px 80px;}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 16px 80px;}
 
 /* ── HEADER ── */
 .hdr{text-align:center;padding:36px 0 28px;}
@@ -94,14 +94,14 @@ html,body{width:100%;min-height:100%;background:var(--bg);
 .sec-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08);}
 
 /* ── CARD GRID ── */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;}
 
 /* ── GAME CARD ── */
 .card{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:20px;
   overflow:hidden;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;
   position:relative;}
 .card:active{transform:scale(.97);}
-.card:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.09);}
+@media (hover:hover){.card:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.09);}}
 
 .card-thumb{height:120px;display:flex;align-items:center;justify-content:center;
   font-size:3.2rem;position:relative;overflow:hidden;flex-shrink:0;}
@@ -287,6 +287,93 @@ html,body{width:100%;min-height:100%;background:var(--bg);
 .btn-del-cancel{background:rgba(255,255,255,.1);color:var(--muted);}
 .btn-del-confirm{background:linear-gradient(135deg,#f87171,#ef4444);color:#fff;}
 .del-btns button:active{transform:scale(.97);}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — mobile / tablet / touch
+   ═══════════════════════════════════════════ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+button,.card,.cat,input,select,textarea{touch-action:manipulation;}
+.wrap{padding-bottom:calc(80px + env(safe-area-inset-bottom));}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.emoji-grid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));max-height:200px;}
+.cat-hint{display:block;width:auto;margin:-18px 0 14px;}
+.cat-hint:empty{display:none;}
+
+/* modals: scroll inside the viewport, respect notch / home bar */
+.modal-bg,.pw-modal-bg,.del-modal-bg{
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+          max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));}
+.modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+
+/* touch devices: no hover, so show edit/delete and use finger-size targets */
+@media (hover:none){
+  .card-actions{opacity:1;}
+}
+@media (pointer:coarse){
+  .cat{min-height:44px;padding:10px 18px;}
+  .card-play{min-height:44px;padding:10px 20px;}
+  .btn-add{min-height:48px;}
+  .mbtn,.pw-btns button,.del-btns button{min-height:48px;}
+  .pw-toggle{width:44px;height:44px;right:2px;}
+  .card-action-btn{min-height:36px;padding:6px 12px;}
+  .emoji-grid button{min-height:40px;}
+}
+
+/* tablet + phone: 16px inputs stop iOS from zooming on focus */
+@media (max-width:1024px){
+  .field input,.field textarea,.field select{font-size:16px;}
+}
+
+/* tablet (iPad portrait / landscape) */
+@media (min-width:601px) and (max-width:1024px){
+  .wrap{padding-left:24px;padding-right:24px;}
+  .hdr{padding:40px 0 32px;}
+  .grid{gap:20px;}
+  .card-thumb{height:132px;}
+  .card-desc{font-size:.88rem;}
+}
+@media (min-width:700px){
+  .cats{flex-wrap:wrap;justify-content:center;overflow-x:visible;}
+  .cat{padding-left:14px;padding-right:14px;}
+  .cat-hint{text-align:center;}
+}
+
+/* phone */
+@media (max-width:600px){
+  .wrap{padding-left:12px;padding-right:12px;}
+  .hdr{padding:22px 0 16px;}
+  .hdr-rocket{font-size:2.3rem;margin-bottom:4px;}
+  .hdr-sub{margin-top:6px;}
+  .hdr-stats{gap:8px;margin-top:12px;}
+  .stat-pill{font-size:.78rem;padding:5px 12px;}
+  .search-bar{margin-bottom:14px;}
+  .cats{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;margin-bottom:18px;}
+  .grid{gap:14px;}
+  .card-thumb{height:96px;font-size:2.6rem;}
+  .card-body{padding:12px 14px;}
+  .add-wrap{margin-top:22px;}
+  .btn-add{width:100%;}
+  .modal{padding:20px 16px;border-radius:18px;}
+  .modal h2{font-size:1.15rem;margin-bottom:14px;}
+}
+@media (max-width:480px){
+  .row2{grid-template-columns:1fr;gap:0;}
+  .card-footer{gap:8px;}
+}
+
+/* phone held sideways: the header must not eat the screen */
+@media (max-height:480px) and (orientation:landscape){
+  .hdr{padding:12px 0 10px;}
+  .hdr-rocket{display:none;}
+  .hdr-stats{margin-top:8px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hdr-rocket,.star-field div{animation:none!important;}
+}
 </style>
 </head>
 <body>
@@ -321,8 +408,8 @@ html,body{width:100%;min-height:100%;background:var(--bg);
     <button class="cat" data-c="language">🔤 ภาษาอังกฤษ</button>
     <button class="cat" data-c="other">🌟 อื่นๆ</button>
     <button class="cat" data-c="tool">🛠️ เครื่องมือ</button>
-    <span class="cat-hint" id="catHint"></span>
   </div>
+  <div class="cat-hint" id="catHint"></div>
 
   <!-- CARD GRID -->
   <div class="sec-label" id="secLabel">กิจกรรมทั้งหมด</div>
@@ -365,7 +452,7 @@ html,body{width:100%;min-height:100%;background:var(--bg);
       </div>
       <div class="emoji-grid" id="emojiGrid"></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="row2">
       <div class="field">
         <label>อายุที่เหมาะสม</label>
         <input id="f-age" type="text" placeholder="เช่น 6+ หรือ 8-12">
@@ -375,7 +462,7 @@ html,body{width:100%;min-height:100%;background:var(--bg);
       </div>
     </div>
     <!-- ROW 1: หมวดหมู่ที่ 1 + ระดับความยาก -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="row2">
       <div class="field">
         <label>หมวดหมู่ที่ 1</label>
         <select id="f-cat">
@@ -398,7 +485,7 @@ html,body{width:100%;min-height:100%;background:var(--bg);
       </div>
     </div>
     <!-- ROW 2: หมวดหมู่ที่ 2 + ระดับความยาก 2 -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-4px;">
+    <div class="row2" style="margin-top:-4px;">
       <div class="field">
         <label>หมวดหมู่ที่ 2 <span style="color:var(--muted);font-size:.72rem;">(ไม่บังคับ)</span></label>
         <select id="f-cat2" onchange="toggleDiff2(this.value)">
@@ -1045,7 +1132,8 @@ function showToast(msg) { /* toast removed */ }
 function makeStars() {
   const sf = document.getElementById('stars');
   let html = '';
-  for(let i=0;i<120;i++){
+  const STAR_N = window.innerWidth < 700 ? 50 : 120;
+  for(let i=0;i<STAR_N;i++){
     const s = (Math.random()*2+0.5).toFixed(1);
     const x = (Math.random()*100).toFixed(1);
     const y = (Math.random()*100).toFixed(1);
